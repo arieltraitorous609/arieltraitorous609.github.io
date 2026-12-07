@@ -3,13 +3,21 @@
 Static site for the Material Apps organization, published at
 <https://material-apps.github.io/>.
 
-The home page introduces the organization and teases Material Notes. `apps/`
-lists Material Notes and carries its release details. `404.html` is the only
-other page.
+The site has four content pages plus a 404. The header links to Apps and About.
+The footer links to Privacy. There is no executable JavaScript, no cookies, no
+analytics, and no third-party runtime requests.
 
 `build.mjs` uses Node built-ins only: no framework, no package manager, no npm
-dependencies. The output has no executable JavaScript, no cookies, no analytics,
-and no third-party runtime requests.
+dependencies.
+
+## Pages
+
+- `/` — organization intro and a Material Notes teaser.
+- `/apps/` — Material Notes only, with release details when a download exists.
+- `/about/` — the project, contact channels, and financial support links.
+- `/privacy/` — one organization-wide policy with website, Material Notes, and
+  app-specific sections.
+- `/404.html` — not found.
 
 ## Build and preview
 
@@ -23,10 +31,11 @@ python3 -m http.server -d dist 8123
 ```
 
 Then open <http://localhost:8123/>. The build writes `index.html`,
-`apps/index.html`, `404.html`, `styles.css`, the copied assets, `sitemap.xml`,
-`robots.txt`, and `.nojekyll`. `scripts/check.mjs` verifies the three pages,
-internal links, metadata, the apps page contents, the absence of executable
-scripts, the sitemap, and the output size.
+`apps/index.html`, `about/index.html`, `privacy/index.html`, `404.html`,
+`styles.css`, the copied assets, `sitemap.xml`, `robots.txt`, and `.nojekyll`.
+`scripts/check.mjs` verifies the five pages, internal links, metadata, the apps
+page contents, the absence of executable scripts, the sitemap, and the output
+size.
 
 ## Data
 

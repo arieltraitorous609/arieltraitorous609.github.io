@@ -2,6 +2,7 @@ import { esc } from "./components.mjs";
 
 function headerMarkup(site, pagePath) {
   const appsCurrent = pagePath === "/apps/" ? ' aria-current="page"' : "";
+  const aboutCurrent = pagePath === "/about/" ? ' aria-current="page"' : "";
   return `<header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="/">
@@ -10,16 +11,17 @@ function headerMarkup(site, pagePath) {
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/apps/"${appsCurrent}>Apps</a>
-      <a href="${esc(site.orgUrl)}" rel="noopener">GitHub</a>
+      <a href="/about/"${aboutCurrent}>About</a>
     </nav>
   </div>
 </header>`;
 }
 
-function footerMarkup(site) {
+function footerMarkup(pagePath) {
+  const privacyCurrent = pagePath === "/privacy/" ? ' aria-current="page"' : "";
   return `<footer class="site-footer">
   <div class="shell footer-inner">
-    <p>GPL-3.0 · <a href="${esc(site.orgUrl)}" rel="noopener">GitHub</a> · No cookies, no analytics.</p>
+    <p>GPL-3.0 · <a href="/privacy/"${privacyCurrent}>Privacy</a> · No cookies, no analytics.</p>
     <p>© 2026 Material Apps</p>
   </div>
 </footer>`;
@@ -72,7 +74,7 @@ ${headerMarkup(site, page.path)}
 <main class="shell" id="main">
 ${page.body}
 </main>
-${footerMarkup(site)}
+${footerMarkup(page.path)}
 </body>
 </html>`;
 }

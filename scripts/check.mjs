@@ -76,6 +76,8 @@ const relativeFiles = new Set(
 const expected = [
   "index.html",
   "apps/index.html",
+  "about/index.html",
+  "privacy/index.html",
   "404.html",
   "styles.css",
   "assets/fonts/OFL.txt",
@@ -107,12 +109,12 @@ const htmlRelative = htmlFiles
   .map((file) => path.relative(distDir, file).split(path.sep).join("/"))
   .sort();
 
-if (htmlRelative.join(",") !== "404.html,apps/index.html,index.html") {
+if (htmlRelative.join(",") !== "404.html,about/index.html,apps/index.html,index.html,privacy/index.html") {
   fail(
-    `Expected only index.html, apps/index.html, and 404.html, found: ${htmlRelative.join(", ") || "none"}`
+    `Expected only 404.html, about/index.html, apps/index.html, index.html, and privacy/index.html, found: ${htmlRelative.join(", ") || "none"}`
   );
 } else {
-  pass("Exactly three HTML pages found");
+  pass("Exactly five HTML pages found");
 }
 
 const titles = new Map();
@@ -204,8 +206,11 @@ for (const file of htmlFiles) {
     if (/^(?:mailto:|tel:|data:)/i.test(value)) continue;
 
     const pathOnly = internalPath(value);
-    if (pathOnly && /^\/(?:privacy|about|contact|support)(?:\/|$)/.test(pathOnly)) {
+    if (pathOnly && /^\/(?:contact|support)(?:\/|$)/.test(pathOnly)) {
       fail(`${relative} links to a removed page: ${value}`);
+    }
+    if (pathOnly === "/apps.json") {
+      fail(`${relative} links to apps.json: ${value}`);
     }
 
     if (/^(?:https?:)?\/\//i.test(value)) continue;
@@ -300,11 +305,11 @@ try {
 try {
   const sitemap = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const expectedLocs = [`${baseUrl}/`, `${baseUrl}/apps/`];
+  const expectedLocs = [`${baseUrl}/`, `${baseUrl}/apps/`, `${baseUrl}/about/`, `${baseUrl}/privacy/`];
   if (locs.length !== expectedLocs.length || expectedLocs.some((loc, index) => locs[index] !== loc)) {
     fail(`sitemap.xml must contain only ${expectedLocs.join(" and ")} (found: ${locs.join(", ") || "none"})`);
   } else {
-    pass("sitemap.xml contains only the home and apps URLs");
+    pass("sitemap.xml contains only the home, apps, about, and privacy URLs");
   }
 } catch (error) {
   fail(`sitemap.xml is unreadable: ${error.message}`);
