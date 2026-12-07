@@ -12,7 +12,25 @@ export function homePage(ctx) {
   const { site, apps, releases } = ctx;
   const notes = apps.find((app) => app.slug === "notes");
   const reader = apps.find((app) => app.slug === "reader");
-  const release = releases.notes;
+  const release = releases.notes || null;
+
+  const releaseDetails = release
+    ? `      <p class="meta">
+        <a href="${esc(release.htmlUrl)}">${esc(release.tag)}</a>
+        <span aria-hidden="true">·</span>
+        <span>${esc(formatBytes(release.size))}</span>
+        <span aria-hidden="true">·</span>
+        <span>${esc(notes.android)}</span>
+      </p>
+      <details class="checksum">
+        <summary>SHA-256</summary>
+        <code>${esc(release.sha256)}</code>
+      </details>`
+    : `      <p class="meta">No release available right now. <a href="${esc(notes.releasesUrl)}">Releases on GitHub</a></p>`;
+
+  const downloadAction = release
+    ? `      <a class="button" href="${esc(release.downloadUrl)}">Download APK</a>\n`
+    : "";
 
   const body = `<section class="intro">
   <h1>Small, private Android apps.</h1>
@@ -25,21 +43,10 @@ export function homePage(ctx) {
     <div class="app-body">
       <h2>${esc(notes.name)}</h2>
       <p class="tagline">${esc(notes.tagline)}</p>
-      <p class="meta">
-        <a href="${esc(release.htmlUrl)}">${esc(release.tag)}</a>
-        <span aria-hidden="true">·</span>
-        <span>${esc(formatBytes(release.size))}</span>
-        <span aria-hidden="true">·</span>
-        <span>${esc(notes.android)}</span>
-      </p>
+${releaseDetails}
     </div>
     <div class="app-actions">
-      <a class="button" href="${esc(release.downloadUrl)}">Download APK</a>
-      <a class="text-link" href="${esc(notes.sourceUrl)}" rel="noopener">Source</a>
-      <details class="checksum">
-        <summary>SHA-256</summary>
-        <code>${esc(release.sha256)}</code>
-      </details>
+${downloadAction}      <a class="text-link" href="${esc(notes.sourceUrl)}" rel="noopener">Source</a>
     </div>
   </li>
   <li class="app-row app-row--plain">

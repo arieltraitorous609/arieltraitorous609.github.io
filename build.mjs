@@ -33,6 +33,20 @@ function identityHeaders() {
   return headers;
 }
 
+async function assetExists(url) {
+  try {
+    const response = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      headers: { "User-Agent": "material-apps-site" },
+      signal: AbortSignal.timeout(10_000)
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 async function resolveRelease(app) {
   try {
     const releaseResponse = await fetch(
@@ -79,8 +93,19 @@ async function resolveRelease(app) {
   } catch (error) {
     const pinned = app.pinnedRelease;
     if (!pinned) {
-      throw new Error(`${app.name}: no pinned release available after: ${error.message}`);
+      console.warn(`[warn] ${app.name}: no release available (${error.message}).`);
+      return null;
     }
+
+    const downloadUrl = releaseDownloadUrl(app, pinned.tag, pinned.assetName);
+    if (!(await assetExists(downloadUrl))) {
+      console.warn(
+        `[warn] ${app.name}: no downloadable release. The pinned ${pinned.tag} asset is gone ` +
+          `(${error.message}).`
+      );
+      return null;
+    }
+
     console.warn(
       `[warn] ${app.name}: could not read the latest GitHub release (${error.message}). ` +
         `Using the pinned ${pinned.tag} release.`
@@ -91,7 +116,7 @@ async function resolveRelease(app) {
       assetName: pinned.assetName,
       size: pinned.size,
       sha256: pinned.sha256,
-      downloadUrl: releaseDownloadUrl(app, pinned.tag, pinned.assetName),
+      downloadUrl,
       htmlUrl: `https://github.com/${app.repo}/releases/tag/${pinned.tag}`,
       source: "pinned"
     };
@@ -158,6 +183,10 @@ await writeFile(path.join(distDir, ".nojekyll"), "");
 console.log(`Built ${pages.length} pages in dist/: ${pages.map((page) => page.file).join(", ")}`);
 for (const app of releasedApps) {
   const release = releases[app.slug];
+  if (!release) {
+    console.log(`  ${app.name}: no downloadable release`);
+    continue;
+  }
   console.log(
     `  ${app.name}: ${release.tag} · ${formatBytes(release.size)} · ${release.source === "github" ? "downloaded from GitHub" : "pinned fallback"}`
   );

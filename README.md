@@ -4,8 +4,8 @@ Single-page site for the Material Apps organization, published at
 <https://material-apps.github.io/>.
 
 `build.mjs` uses Node built-ins only: no framework, no package manager, no npm
-dependencies. The output has no JavaScript, no cookies, no analytics, and no
-third-party runtime requests.
+dependencies. The output has no executable JavaScript, no cookies, no analytics,
+and no third-party runtime requests.
 
 ## Build and preview
 
@@ -34,7 +34,8 @@ metadata, the absence of executable scripts, the sitemap, and the output size.
 - Upcoming app: `slug`, `name`, `status: "coming-soon"`, `tagline`, and `line`.
 
 `pinnedRelease` needs `tag`, `publishedAt`, `assetName`, `size`, and `sha256`.
-It is only used when GitHub cannot be reached during a build.
+It is used when GitHub cannot be reached, or when the latest release has no APK
+asset, and only if the pinned APK still exists.
 
 ## Release refresh and fallback
 
@@ -47,8 +48,11 @@ The download always points at the exact tagged asset:
 `/releases/latest/`, so the file cannot drift from the size and checksum shown.
 
 If the API or download fails or times out, the build prints a warning and uses
-`pinnedRelease`. Update the pin whenever a release should survive a GitHub
-outage with its current data.
+`pinnedRelease` when that exact APK is still downloadable. If neither the latest
+release nor the pinned asset is available, the page shows “No release available
+right now” with a link to the releases page, instead of a dead download button.
+Update the pin whenever a release should survive a GitHub outage with its
+current data.
 
 Set `GITHUB_TOKEN` to raise API rate limits. The deploy workflow passes it
 automatically.
