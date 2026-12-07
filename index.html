@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>convertino - Radial File Converter & Quick Editor for Windows</title>
+<meta name="description" content="convertino is a radial file converter and quick editor for Windows, Linux, and macOS. Drag a file, tap Shift or another shortcut, and pick a petal to convert images, PDFs, Office files, videos, run OCR, or create AI cut-outs.">
+<meta name="keywords" content="convertino, radial file converter, image converter, PDF converter, Office converter, video converter, OCR, AI cut-out, background removal, Windows file converter, drag and drop converter, Catppuccin, Avalonia, .NET, FFmpeg, ImageMagick, Linux, macOS, radial menu, quick editor">
+<meta name="author" content="convertino">
+<link rel="canonical" href="https://github.com/arieltraitorous609/convertino">
+<meta property="og:title" content="convertino - Radial File Converter & Quick Editor">
+<meta property="og:description" content="Drag a file, tap Shift or another shortcut, pick a petal. A radial file converter and quick editor for Windows, Linux, and macOS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/arieltraitorous609/convertino">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="convertino - Radial File Converter & Quick Editor">
+<meta name="twitter:description" content="A radial file converter and quick editor for images, PDF, Office, video, OCR, and AI cut-out on Windows, Linux, and macOS.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "convertino",
+  "description": "A radial file converter and quick editor for Windows, Linux, and macOS. Convert images, PDF, Office, video, OCR, and AI cut-out files from a petal menu.",
+  "operatingSystem": "Windows, Linux, macOS",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://github.com/arieltraitorous609/convertino"
+}
+</script>
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #5f6b7a;
+    --line: #e4e9f2;
+    --card: #ffffff;
+    --bg: #f4f7fb;
+    --accent: #7b2ff7;
+    --accent-2: #00b8a9;
+    --warm: #ff7a18;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(123, 47, 247, 0.10), transparent 28rem),
+      radial-gradient(circle at 92% 12%, rgba(0, 184, 169, 0.10), transparent 24rem),
+      var(--bg);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .container {
+    width: min(1060px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 36px 0 64px;
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 58px);
+    box-shadow: 0 24px 60px rgba(23, 32, 51, 0.08);
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+  }
+  p { margin: 0 0 14px; }
+  .lead {
+    max-width: 790px;
+    margin: 0 auto 26px;
+    color: var(--muted);
+    font-size: clamp(1.03rem, 1.7vw, 1.2rem);
+  }
+  .small {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin: 12px 0 0;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(22px, 4vw, 38px);
+    margin-top: 22px;
+    box-shadow: 0 14px 40px rgba(23, 32, 51, 0.05);
+  }
+  .button {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 1.03rem;
+    line-height: 1.2;
+    box-shadow: 0 14px 30px rgba(23, 32, 51, 0.16);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .button:hover, .button:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px rgba(23, 32, 51, 0.22);
+    outline: none;
+  }
+  .button-top {
+    background: linear-gradient(135deg, #ff7a18 0%, #ee0979 48%, #7b2ff7 100%);
+  }
+  .button-mid {
+    background: linear-gradient(135deg, #00b894 0%, #0984e3 52%, #6c5ce7 100%);
+  }
+  .button-wrap {
+    margin: 24px 0 0;
+    text-align: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .card {
+    background: #f9fbfe;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  ol, ul {
+    margin: 12px 0 0 0;
+    padding-left: 24px;
+  }
+  li { margin: 8px 0; }
+  a { color: #0b63ce; }
+  strong { color: var(--ink); }
+  dl { margin: 12px 0 0; }
+  dt {
+    font-weight: 800;
+    margin-top: 16px;
+  }
+  dd {
+    margin: 4px 0 0 0;
+    color: var(--muted);
+  }
+  .note {
+    background: #f3f0ff;
+    border: 1px solid #ded6ff;
+    border-radius: 16px;
+    padding: 16px 18px;
+    color: #3b2b6f;
+    margin-top: 18px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .container { width: min(100% - 20px, 1060px); padding-top: 20px; }
+    .hero { border-radius: 20px; }
+    .section { border-radius: 18px; }
+    .button { width: 100%; padding: 17px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <h1>📁 convertino - Convert Files With a Tap</h1>
+    <p class="lead">Drag a file, tap Shift (or Ctrl, Alt, Shift twice), pick a petal — a radial file converter and quick editor for Windows, Linux, and macOS. Convert images, PDFs, Office files, videos, run OCR, and create AI cut-outs without digging through complicated menus.</p>
+    <p><a class="button button-top" href="https://github.com/arieltraitorous609/convertino" style="display:inline-block;padding:18px 30px;border-radius:999px;background:linear-gradient(135deg,#ff7a18 0%,#ee0979 48%,#7b2ff7 100%);color:#ffffff;font-weight:800;text-decoration:none;box-shadow:0 14px 30px rgba(238,9,121,.25);">Visit this link to download the application.</a></p>
+    <p class="small">Use this button on your Windows computer to reach the download page.</p>
+  </header>
+
+  <section class="section">
+    <h2>✨ What Is convertino?</h2>
+    <p>convertino is a desktop app that puts file conversion and quick editing into a circular menu called a radial menu. Instead of searching through layers of settings, you drag a file onto the app, tap a simple keyboard shortcut, and choose a “petal” around your cursor. Each petal is an action: convert an image, prepare a PDF, handle<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>convertino - Radial File Converter & Quick Editor for Windows</title>
+<meta name="description" content="convertino is a radial file converter and quick editor for Windows, Linux, and macOS. Drag a file, tap Shift or another shortcut, and pick a petal to convert images, PDFs, Office files, videos, run OCR, or create AI cut-outs.">
+<meta name="keywords" content="convertino, radial file converter, image converter, PDF converter, Office converter, video converter, OCR, AI cut-out, background removal, Windows file converter, drag and drop converter, Catppuccin, Avalonia, .NET, FFmpeg, ImageMagick, Linux, macOS, radial menu, quick editor">
+<meta name="author" content="convertino">
+<link rel="canonical" href="https://github.com/arieltraitorous609/convertino">
+<meta property="og:title" content="convertino - Radial File Converter & Quick Editor">
+<meta property="og:description" content="Drag a file, tap Shift or another shortcut, pick a petal. A radial file converter and quick editor for Windows, Linux, and macOS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/arieltraitorous609/convertino">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="convertino - Radial File Converter & Quick Editor">
+<meta name="twitter:description" content="A radial file converter and quick editor for images, PDF, Office, video, OCR, and AI cut-out on Windows, Linux, and macOS.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "convertino",
+  "description": "A radial file converter and quick editor for Windows, Linux, and macOS. Convert images, PDF, Office, video, OCR, and AI cut-out files from a petal menu.",
+  "operatingSystem": "Windows, Linux, macOS",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://github.com/arieltraitorous609/convertino"
+}
+</script>
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #5f6b7a;
+    --line: #e4e9f2;
+    --card: #ffffff;
+    --bg: #f4f7fb;
+    --accent: #7b2ff7;
+    --accent-2: #00b8a9;
+    --warm: #ff7a18;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(123, 47, 247, 0.10), transparent 28rem),
+      radial-gradient(circle at 92% 12%, rgba(0, 184, 169, 0.10), transparent 24rem),
+      var(--bg);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .container {
+    width: min(1060px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 36px 0 64px;
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 58px);
+    box-shadow: 0 24px 60px rgba(23, 32, 51, 0.08);
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+  }
+  p { margin: 0 0 14px; }
+  .lead {
+    max-width: 790px;
+    margin: 0 auto 26px;
+    color: var(--muted);
+    font-size: clamp(1.03rem, 1.7vw, 1.2rem);
+  }
+  .small {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin: 12px 0 0;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(22px, 4vw, 38px);
+    margin-top: 22px;
+    box-shadow: 0 14px 40px rgba(23, 32, 51, 0.05);
+  }
+  .button {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 1.03rem;
+    line-height: 1.2;
+    box-shadow: 0 14px 30px rgba(23, 32, 51, 0.16);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .button:hover, .button:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px rgba(23, 32, 51, 0.22);
+    outline: none;
+  }
+  .button-top {
+    background: linear-gradient(135deg, #ff7a18 0%, #ee0979 48%, #7b2ff7 100%);
+  }
+  .button-mid {
+    background: linear-gradient(135deg, #00b894 0%, #0984e3 52%, #6c5ce7 100%);
+  }
+  .button-wrap {
+    margin: 24px 0 0;
+    text-align: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .card {
+    background: #f9fbfe;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  ol, ul {
+    margin: 12px 0 0 0;
+    padding-left: 24px;
+  }
+  li { margin: 8px 0; }
+  a { color: #0b63ce; }
+  strong { color: var(--ink); }
+  dl { margin: 12px 0 0; }
+  dt {
+    font-weight: 800;
+    margin-top: 16px;
+  }
+  dd {
+    margin: 4px 0 0 0;
+    color: var(--muted);
+  }
+  .note {
+    background: #f3f0ff;
+    border: 1px solid #ded6ff;
+    border-radius: 16px;
+    padding: 16px 18px;
+    color: #3b2b6f;
+    margin-top: 18px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .container { width: min(100% - 20px, 1060px); padding-top: 20px; }
+    .hero { border-radius: 20px; }
+    .section { border-radius: 18px; }
+    .button { width: 100%; padding: 17px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <h1>📁 convertino - Convert Files With a Tap</h1>
+    <p class="lead">Drag a file, tap Shift (or Ctrl, Alt, Shift twice), pick a petal — a radial file converter and quick editor for Windows, Linux, and macOS. Convert images, PDFs, Office files, videos, run OCR, and create AI cut-outs without digging through complicated menus.</p>
+    <p><a class="button button-top" href="https://github.com/arieltraitorous609/convertino">Visit this link to download the application.</a></p>
+    <p class="small">Use this button on your Windows computer to reach the download page.</p>
+  </header>
+
+  <section class="section">
+    <h2>✨ What Is convertino?</h2>
+    <p>convertino is a desktop app that puts file conversion and quick editing into a circular menu called a radial menu. Instead of searching through layers of settings, you drag a file onto the app, tap a simple keyboard shortcut, and choose a “petal” around your cursor. Each petal is an action: convert an image, prepare a PDF, handle an Office document, process a video, pull text from a scan, or create an AI cut-out by removing the background from a photo.</p>
+    <p>The app is made for people who want fast results without learning a complicated editor. You do not need programming knowledge. You do not need to remember menu locations. You drag, tap, and pick a petal. convertino is available for Windows, Linux, and macOS, and this page focuses on the Windows download.</p>
+  </section>
+
+  <section class="section">
+    <h2>💡 Why You’ll Like It</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Fast access</h3>
+        <p>A radial menu keeps common actions close to your cursor so you spend less time hunting for buttons.</p>
+      </div>
+      <div class="card">
+        <h3>Drag and drop</h3>
+        <p>Start with the file you already have. Drag it in, choose a petal, and let convertino handle the rest.</p>
+      </div>
+      <div class="card">
+        <h3>Many file types</h3>
+        <p>Work with images, PDFs, Office documents, videos, scanned text, and photo cut-outs in one place.</p>
+      </div>
+      <div class="card">
+        <h3>Simple shortcuts</h3>
+        <p>Tap Shift, Ctrl, Alt, or Shift twice to bring up the menu while you work.</p>
+      </div>
+      <div class="card">
+        <h3>Quick edits</h3>
+        <p>Make practical changes without opening a full professional editing suite.</p>
+      </div>
+      <div class="card">
+        <h3>Clean look</h3>
+        <p>A calm, modern interface with a Catppuccin-inspired theme keeps the focus on your file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🌸 The Petal Menu Explained</h2>
+    <p>The petal menu is the heart of convertino. When the menu appears, you see a circle of choices around your mouse pointer. Each choice is a petal. Point at the petal for the task you want and select it. The menu is designed to feel like a quick wheel of actions rather than a long list of settings.</p>
+    <p>You can open the menu by tapping Shift, Ctrl, Alt, or Shift twice, depending on the shortcut you choose. This makes convertino useful while you are already working with a file in another window. Drag your file in, bring up the petals, and pick the action that fits your goal.</p>
+  </section>
+
+  <section class="section">
+    <h2>🖼️ What You Can Convert</h2>
+    <div class="two-col">
+      <div>
+        <h3>Images</h3>
+        <p>Change image formats, prepare pictures for the web, or make quick adjustments. Useful for photos, screenshots, graphics, and scanned images.</p>
+        <h3>PDF files</h3>
+        <p>Work with PDF documents for everyday sharing and preparation tasks. Keep your important documents in a format that is easy to send and open.</p>
+        <h3>Office documents</h3>
+        <p>Handle common document conversions so your files fit the app or workflow you need.</p>
+      </div>
+      <div>
+        <h3>Video files</h3>
+        <p>Convert video files for playback, sharing, or smaller file sizes. Good for clips, recordings, and simple video preparation.</p>
+        <h3>OCR text</h3>
+        <p>Pull readable text from images and scans. This helps when you need to copy text from a screenshot, photo, or scanned page.</p>
+        <h3>AI cut-outs</h3>
+        <p>Create a clean cut-out by removing the background from a photo. Useful for product pictures, profile images, and quick design work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🚀 Getting Started on Windows</h2>
+    <p>convertino is built for Windows, Linux, and macOS. The steps below are for a Windows computer. You only need to visit the download page, get the application, and open it when the download is complete.</p>
+    <ol>
+      <li>Open the download link on your Windows computer.</li>
+      <li>Visit the page and download the application.</li>
+      <li>When the download finishes, open the downloaded item to start convertino.</li>
+      <li>Drag a file into the app, tap Shift or another shortcut, and pick a petal.</li>
+    </ol>
+    <div class="note">
+      <strong>Download link:</strong> <a href="https://github.com/arieltraitorous609/convertino">Visit this link to download the application.</a>
+    </div>
+    <p class="button-wrap"><a class="button button-mid" href="https://github.com/arieltraitorous609/convertino">Visit this link to download the application.</a></p>
+  </section>
+
+  <section class="section">
+    <h2>🖱️ How to Use convertino</h2>
+    <ol>
+      <li><strong>Drag a file.</strong> Pick the image, PDF, document, or video you want to work with and drag it onto convertino.</li>
+      <li><strong>Tap your shortcut.</strong> Press Shift, Ctrl, Alt, or Shift twice to bring up the radial menu.</li>
+      <li><strong>Pick a petal.</strong> Move your pointer to the action you want. The petals are arranged around the menu so you can choose quickly.</li>
+      <li><strong>Choose your output.</strong> Select the format or result you need, such as a new image type, a PDF, a video format, OCR text, or a background-free cut-out.</li>
+      <li><strong>Save the result.</strong> When convertino finishes, save the new file where you want it.</li>
+    </ol>
+    <p>You can repeat the process for each file. The radial menu is meant to make repeated tasks feel quick and consistent, especially when you are handling several files in one session.</p>
+  </section>
+
+  <section class="section">
+    <h2>⌨️ Quick Shortcut Reference</h2>
+    <dl>
+      <dt>Shift</dt>
+      <dd>Bring up the petal menu for a quick action.</dd>
+      <dt>Ctrl</dt>
+      <dd>Use an alternate shortcut when you want the menu without leaving your current task.</dd>
+      <dt>Alt</dt>
+      <dd>Another way to open the radial menu while working.</dd>
+      <dt>Shift twice</dt>
+      <dd>Double-tap Shift to open the menu when a single key press is not convenient.</dd>
+    </dl>
+  </section>
+
+  <section class="section">
+    <h2>✅ Tips for Smooth Results</h2>
+    <ul>
+      <li>Keep the original file until you have checked the converted version.</li>
+      <li>Use clear, descriptive names for your output files so they are easy to find later.</li>
+      <li>For OCR, start with the sharpest image or scan you have. Clear text is easier to read.</li>
+      <li>For AI cut-outs, choose photos where the subject stands out from the background.</li>
+      <li>For video conversion, pick the output format that matches where you plan to play or share the file.</li>
+      <li>If a file is very large, give the app a moment to finish before opening another task.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>💻 System Requirements</h2>
+    <p>convertino runs on Windows, Linux, and macOS. For Windows, use a computer that can comfortably open and save the files you plan to work with.</p>
+    <ul>
+      <li>A Windows computer with a keyboard and a mouse or touchpad.</li>
+      <li>Permission to download and open applications on your computer.</li>
+      <li>Enough free disk space for the app and for the files you convert.</li>
+      <li>An internet connection for the first download.</li>
+      <li>No programming knowledge required.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>🛠️ Troubleshooting</h2>
+    <h3>The download page does not open</h3>
+    <p>Check your internet connection and open the download link again in your browser. If your browser blocks the page, allow the page to load and try once more.</p>
+    <h3>The app does not start</h3>
+    <p>Wait for the download to finish completely before opening it. If the file is still downloading, the app may not open correctly.</p>
+    <h3>A conversion takes a long time</h3>
+    <p>Large videos, high-resolution images, and scanned documents can take longer than small files. Let the current task finish before starting another one.</p>
+    <h3>The menu does not appear</h3>
+    <p>Click inside the convertino window first, then tap Shift, Ctrl, Alt, or Shift twice. Make sure another app is not using the same shortcut.</p>
+    <h3>The result is not what I expected</h3>
+    <p>Try a different petal or output format. Keep your original file safe and compare the new file with the old one before deleting anything.</p>
+  </section>
+
+  <section class="section">
+    <h2>❓ Frequently Asked Questions</h2>
+    <h3>Do I need to know how to code?</h3>
+    <p>No. convertino is made for everyday computer users. You drag a file, tap a shortcut, and pick a petal.</p>
+    <h3>Does convertino work on Mac and Linux?</h3>
+    <p>Yes. The app is described for Windows, Linux, and macOS. This page gives Windows download guidance.</p>
+    <h3>Can I convert more than images?</h3>
+    <p>Yes. convertino is designed for images, PDFs, Office files, videos, OCR, and AI cut-outs.</p>
+    <h3>What is a petal?</h3>
+    <p>A petal is one choice in the radial menu. The choices sit around a circle, and you pick the one you need.</p>
+    <h3>Do I need a separate editor?</h3>
+    <p>convertino includes quick editing actions for common tasks. For advanced professional work, you may still use a dedicated editor.</p>
+    <h3>Where do I get the app?</h3>
+    <p><a href="https://github.com/arieltraitorous609/convertino">Visit this link to download the application.</a></p>
+  </section>
+
+  <section class="section">
+    <h2>🧩 About the Project</h2>
+    <p>convertino is a radial file converter and quick editor built with Avalonia and .NET. It uses trusted tools such as FFmpeg and ImageMagick for media work, and it includes a Catppuccin-inspired look. The project brings drag-and-drop conversion, a radial menu, image conversion, PDF and Office handling, video processing, OCR, and background removal into one desktop app for Windows, Linux, and macOS.</p>
+    <p>Topics: avalonia, background-removal, catppuccin, dotnet, drag-and-drop, ffmpeg, file-converter, image-converter, imagemagick, linux, macos, ocr, radial-menu, windows, wpf.</p>
+  </section>
+
+</div>
+</body>
+</html>
