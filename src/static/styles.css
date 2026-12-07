@@ -366,8 +366,4 @@ a:hover {
     min-width: 0;
     margin-top: 12px;
   }
-
-  .checksum {
-    flex-basis: 100%;
-  }
 }

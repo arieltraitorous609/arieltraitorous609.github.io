@@ -32,10 +32,10 @@ function appRow(app, release) {
       <h2>${esc(app.name)}</h2>
       <p class="tagline">${esc(app.tagline)}</p>
 ${meta}
-    </div>
+${checksum}    </div>
     <div class="app-actions">
 ${downloadAction}      <a class="text-link" href="${esc(app.sourceUrl)}" rel="noopener">Source</a>
-${checksum}    </div>
+    </div>
   </li>`;
 }
 
