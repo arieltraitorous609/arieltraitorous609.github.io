@@ -20,6 +20,7 @@ export function notFoundPage(ctx) {
     title: "Page not found — Material Apps",
     description: "This page doesn't exist. Browse the Material Apps home page and app catalog instead.",
     body,
-    sitemap: false
+    sitemap: false,
+    indexable: false
   };
 }

@@ -64,6 +64,7 @@ function footerMarkup(site) {
 export function layout(ctx, page) {
   const { site } = ctx;
   const canonical = `${site.baseUrl}${page.path}`;
+  const robots = page.indexable === false ? '  <meta name="robots" content="noindex">\n' : "";
   const ogImage = `${site.baseUrl}${page.ogImage || "/assets/icons/material-apps-512.png"}`;
   const ogTitle = page.title;
   const ogDescription = page.description;
@@ -84,7 +85,7 @@ export function layout(ctx, page) {
   <title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}">
   <link rel="canonical" href="${esc(canonical)}">
-  <meta name="theme-color" content="#FDF8FF" media="(prefers-color-scheme: light)">
+${robots}  <meta name="theme-color" content="#FDF8FF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F0D13" media="(prefers-color-scheme: dark)">
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:type" content="${esc(page.ogType || "website")}">

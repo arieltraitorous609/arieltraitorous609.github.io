@@ -114,6 +114,10 @@ If the API or download fails or times out, the build logs a warning and uses the
 a deployment. Update the pinned object when a release should be able to survive
 an outage with its current data.
 
+The download button points at the exact tagged release asset, never
+`/releases/latest/`, so a newer release cannot make the file drift away from the
+size and SHA-256 shown on the page.
+
 Set `GITHUB_TOKEN` in the environment to raise API rate limits; the workflow
 passes `${{ github.token }}` automatically. The site itself never fetches
 anything at runtime.

@@ -19,8 +19,10 @@ async function readJson(relativePath) {
   return JSON.parse(await readFile(path.join(root, relativePath), "utf8"));
 }
 
-function latestDownloadUrl(app, assetName) {
-  return `https://github.com/${app.repo}/releases/latest/download/${assetName}`;
+function releaseDownloadUrl(app, tag, assetName) {
+  // Always link the exact tagged release, never /releases/latest/, so the
+  // download can never drift away from the size and SHA-256 shown on the page.
+  return `https://github.com/${app.repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(assetName)}`;
 }
 
 function identityHeaders() {
@@ -73,7 +75,7 @@ async function resolveRelease(app) {
       assetName: asset.name,
       size: bytes.byteLength,
       sha256,
-      downloadUrl: latestDownloadUrl(app, asset.name),
+      downloadUrl: releaseDownloadUrl(app, data.tag_name, asset.name),
       htmlUrl: data.html_url,
       source: "github"
     };
@@ -92,7 +94,7 @@ async function resolveRelease(app) {
       assetName: pinned.assetName,
       size: pinned.size,
       sha256: pinned.sha256,
-      downloadUrl: latestDownloadUrl(app, pinned.assetName),
+      downloadUrl: releaseDownloadUrl(app, pinned.tag, pinned.assetName),
       htmlUrl: `https://github.com/${app.repo}/releases/tag/${pinned.tag}`,
       source: "pinned"
     };

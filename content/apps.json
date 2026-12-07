@@ -164,11 +164,11 @@
       ],
       "screenshots": [],
       "pinnedRelease": {
-        "tag": "v0.1.61",
-        "publishedAt": "2026-12-07T10:07:21Z",
+        "tag": "v0.1.63",
+        "publishedAt": "2026-12-07T10:57:36Z",
         "assetName": "app-release.apk",
-        "size": 2430934,
-        "sha256": "9a9ad63f871f6b6430ba3f098db6d7dd055c099fdfffa2b71f9a13717b7966cd"
+        "size": 2447878,
+        "sha256": "f011fcea0ba1d9d7a23a81960c0af6ee1964026ef0fba05043b701db7f417e19"
       }
     },
     {

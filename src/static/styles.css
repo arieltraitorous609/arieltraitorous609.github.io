@@ -826,7 +826,7 @@ button {
 /* Support strip */
 
 .support-strip-wrap {
-  padding-block: 0 96px;
+  padding-block: 0;
 }
 
 .support-strip {
@@ -1586,7 +1586,7 @@ button {
   }
 
   .support-strip-wrap {
-    padding-block: 0 64px;
+    padding-block: 0;
   }
 
   .detail-section {

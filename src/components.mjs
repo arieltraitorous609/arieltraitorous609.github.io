@@ -159,12 +159,12 @@ export function readerBand(app) {
 </article>`;
 }
 
-export function statsStrip(appCount, release) {
+export function statsStrip(appCount, release, permissionCount = 0, license = "GPL-3.0") {
   const stats = [
-    { value: String(appCount), label: "App" },
-    { value: formatBytes(release.size), label: "Download" },
-    { value: "0", label: "Permissions" },
-    { value: "GPL-3.0", label: "License" }
+    { value: String(appCount), label: appCount === 1 ? "App" : "Apps" },
+    { value: formatBytes(release.size), label: "APK size" },
+    { value: String(permissionCount), label: "Permissions" },
+    { value: license, label: "License" }
   ];
   return `<section class="stats-wrap container" aria-label="At a glance">
   <div class="stats">

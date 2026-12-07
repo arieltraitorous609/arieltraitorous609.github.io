@@ -30,13 +30,13 @@ export function homePage(ctx) {
     <div class="hero-tile">
       <img src="/assets/icons/material-apps.svg" alt="" width="200" height="200">
     </div>
-    <span class="float-chip chip-perm"><span class="dot"></span>0 permissions</span>
+    <span class="float-chip chip-perm"><span class="dot"></span>${notes.permissions} ${notes.permissions === 1 ? "permission" : "permissions"}</span>
     <span class="float-chip chip-size">${size}</span>
     <span class="float-chip chip-license">GPL-3.0</span>
   </div>
 </section>
 
-${statsStrip(released.length, notesRelease)}
+${statsStrip(released.length, notesRelease, notes.permissions, notes.license)}
 
 <section class="section container" id="apps" aria-labelledby="apps-title">
   <div class="section-head">
