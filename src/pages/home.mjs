@@ -1,68 +1,60 @@
-import {
-  appCard,
-  button,
-  formatBytes,
-  principlesSection,
-  readerBand,
-  statsStrip,
-  textLink
-} from "../components.mjs";
+import { esc, formatBytes } from "../components.mjs";
+
+function readerTile() {
+  return `<div class="reader-tile" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>`;
+}
 
 export function homePage(ctx) {
   const { site, apps, releases } = ctx;
-  const released = apps.filter((app) => app.status === "released");
   const notes = apps.find((app) => app.slug === "notes");
   const reader = apps.find((app) => app.slug === "reader");
-  const notesRelease = releases.notes;
-  const size = formatBytes(notesRelease.size);
+  const release = releases.notes;
 
-  const body = `<section class="hero container">
-  <div class="hero-copy">
-    <p class="eyebrow">Small, private Android apps</p>
-    <h1>Apps that stay on <span class="highlight">your device</span>.</h1>
-    <p class="hero-sub">Expressive Android apps built with Kotlin and Compose. No accounts, no analytics, no network. Just small tools that do their job — and nothing else.</p>
-    <div class="hero-actions">
-      ${button({ href: "/apps/", label: "Browse apps", iconName: "arrowRight", iconAfter: true })}
-      ${button({ href: "/privacy/", label: "Read the privacy promise", variant: "tonal" })}
-    </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="hero-tile">
-      <img src="/assets/icons/material-apps.svg" alt="" width="200" height="200">
-    </div>
-    <span class="float-chip chip-perm"><span class="dot"></span>${notes.permissions} ${notes.permissions === 1 ? "permission" : "permissions"}</span>
-    <span class="float-chip chip-size">${size}</span>
-    <span class="float-chip chip-license">GPL-3.0</span>
-  </div>
+  const body = `<section class="intro">
+  <h1>Small, private Android apps.</h1>
+  <p>Offline-first tools built with Kotlin and Compose. No accounts, no tracking, no network.</p>
 </section>
 
-${statsStrip(released.length, notesRelease, notes.permissions, notes.license)}
-
-<section class="section container" id="apps" aria-labelledby="apps-title">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">Available now</p>
-      <h2 id="apps-title">Apps</h2>
+<ul class="apps">
+  <li class="app-row">
+    <img class="app-icon" src="${esc(notes.icon)}" alt="" width="56" height="56">
+    <div class="app-body">
+      <h2>${esc(notes.name)}</h2>
+      <p class="tagline">${esc(notes.tagline)}</p>
+      <p class="meta">
+        <a href="${esc(release.htmlUrl)}">${esc(release.tag)}</a>
+        <span aria-hidden="true">·</span>
+        <span>${esc(formatBytes(release.size))}</span>
+        <span aria-hidden="true">·</span>
+        <span>${esc(notes.android)}</span>
+      </p>
     </div>
-    ${textLink({ href: "/apps/", label: "All apps" })}
-  </div>
-${appCard(notes, notesRelease)}
-${readerBand(reader)}
-</section>
-
-${principlesSection()}
-
-<section class="support-strip-wrap container">
-  <div class="support-strip">
-    <p>The most useful support is free.</p>
-    ${textLink({ href: "/support/", label: "Support the apps" })}
-  </div>
-</section>`;
+    <div class="app-actions">
+      <a class="button" href="${esc(release.downloadUrl)}">Download APK</a>
+      <a class="text-link" href="${esc(notes.sourceUrl)}" rel="noopener">Source</a>
+      <details class="checksum">
+        <summary>SHA-256</summary>
+        <code>${esc(release.sha256)}</code>
+      </details>
+    </div>
+  </li>
+  <li class="app-row app-row--plain">
+    ${readerTile()}
+    <div class="app-body">
+      <h2>${esc(reader.name)}</h2>
+      <p class="tagline">${esc(reader.tagline)}</p>
+      <p class="meta">${esc(reader.line)}</p>
+    </div>
+  </li>
+</ul>`;
 
   return {
     path: "/",
     file: "index.html",
-    nav: "home",
     title: "Material Apps — small, private Android apps",
     description: site.description,
     body,

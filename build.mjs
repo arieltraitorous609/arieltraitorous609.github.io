@@ -6,10 +6,7 @@ import { fileURLToPath } from "node:url";
 import { formatBytes } from "./src/components.mjs";
 import { layout } from "./src/layout.mjs";
 import { homePage } from "./src/pages/home.mjs";
-import { appsPage } from "./src/pages/apps.mjs";
-import { appPage } from "./src/pages/app.mjs";
 import { notFoundPage } from "./src/pages/notfound.mjs";
-import { aboutPage, contactPage, privacyPage, supportPage } from "./src/pages/content.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(root, "dist");
@@ -122,22 +119,12 @@ for (const app of releasedApps) {
 const buildDate = new Date();
 const ctx = { site, apps, releases, buildDate };
 
-const pages = [
-  homePage(ctx),
-  appsPage(ctx),
-  ...releasedApps.map((app) => appPage(ctx, app)),
-  privacyPage(ctx),
-  aboutPage(ctx),
-  contactPage(ctx),
-  supportPage(ctx),
-  notFoundPage(ctx)
-];
+const pages = [homePage(ctx), notFoundPage(ctx)];
 
 await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });
 
 for (const entry of await readdir(staticDir)) {
-  if (entry === "theme-init.js") continue;
   await cp(path.join(staticDir, entry), path.join(distDir, entry), { recursive: true });
 }
 
@@ -168,37 +155,7 @@ await writeFile(
 
 await writeFile(path.join(distDir, ".nojekyll"), "");
 
-const machineCatalog = {
-  generated: buildDate.toISOString(),
-  apps: apps.map((app) => {
-    const entry = {
-      name: app.name,
-      slug: app.slug,
-      status: app.status,
-      tagline: app.tagline
-    };
-    if (app.status === "released") {
-      entry.repo = app.repo;
-      entry.package = app.package;
-      entry.license = app.license;
-      entry.minSdk = app.minSdk;
-      entry.android = app.android;
-      entry.page = `${site.baseUrl}/apps/${app.slug}/`;
-      entry.release = {
-        version: releases[app.slug].tag,
-        publishedAt: releases[app.slug].publishedAt,
-        assetName: releases[app.slug].assetName,
-        size: releases[app.slug].size,
-        sha256: releases[app.slug].sha256,
-        downloadUrl: releases[app.slug].downloadUrl
-      };
-    }
-    return entry;
-  })
-};
-await writeFile(path.join(distDir, "apps.json"), `${JSON.stringify(machineCatalog, null, 2)}\n`);
-
-console.log(`Built ${pages.length} pages in dist/`);
+console.log(`Built ${pages.length} pages in dist/: ${pages.map((page) => page.file).join(", ")}`);
 for (const app of releasedApps) {
   const release = releases[app.slug];
   console.log(
