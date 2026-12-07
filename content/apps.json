@@ -1,0 +1,182 @@
+{
+  "apps": [
+    {
+      "slug": "notes",
+      "name": "Material Notes",
+      "status": "released",
+      "repo": "material-apps/material-notes",
+      "package": "com.materialapps.notes",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "minSdk": 26,
+      "android": "Android 8.0+",
+      "androidShort": "Android 8.0",
+      "tagline": "Offline notes. No permissions, no tracking.",
+      "seoDescription": "Material Notes is a small, fast, offline Android notes app with zero permissions and no tracking. Free, GPL-3.0, Android 8.0+.",
+      "seoTitle": "Material Notes — offline notes for Android",
+      "icon": "/assets/icons/app-notes.svg",
+      "ogImage": "/assets/icons/app-notes-512.png",
+      "iconTile": "notes",
+      "permissions": 0,
+      "releasesUrl": "https://github.com/material-apps/material-notes/releases",
+      "sourceUrl": "https://github.com/material-apps/material-notes",
+      "issuesUrl": "https://github.com/material-apps/material-notes/issues",
+      "locales": [
+        {
+          "name": "English",
+          "lang": "en"
+        },
+        {
+          "name": "Bahasa Indonesia",
+          "lang": "id"
+        },
+        {
+          "name": "Deutsch",
+          "lang": "de"
+        },
+        {
+          "name": "Español",
+          "lang": "es"
+        },
+        {
+          "name": "Italiano",
+          "lang": "it"
+        },
+        {
+          "name": "Português",
+          "lang": "pt"
+        },
+        {
+          "name": "Français",
+          "lang": "fr"
+        },
+        {
+          "name": "日本語",
+          "lang": "ja"
+        },
+        {
+          "name": "简体中文",
+          "lang": "zh-CN"
+        },
+        {
+          "name": "हिन्दी",
+          "lang": "hi"
+        },
+        {
+          "name": "العربية",
+          "lang": "ar",
+          "dir": "auto"
+        },
+        {
+          "name": "Türkçe",
+          "lang": "tr"
+        },
+        {
+          "name": "Nederlands",
+          "lang": "nl"
+        },
+        {
+          "name": "繁體中文",
+          "lang": "zh-TW"
+        },
+        {
+          "name": "한국어",
+          "lang": "ko"
+        }
+      ],
+      "features": [
+        {
+          "title": "Material 3 Expressive",
+          "body": "Dynamic Color on Android 12+, twelve theme seeds, light and dark themes, and text from 14 to 20sp."
+        },
+        {
+          "title": "Notes that stay put",
+          "body": "Collections, labels, archive, custom order, and sorting by created or modified date."
+        },
+        {
+          "title": "Search without leaving the page",
+          "body": "A docked search pill that expands into full-screen search, with view and sort controls inside it."
+        },
+        {
+          "title": "Rich text, no toolbar clutter",
+          "body": "Headings, bullet and numbered lists, checklists, quotes, bold, italic, and strikethrough."
+        },
+        {
+          "title": "Undo the mistakes",
+          "body": "Autosave with undo and redo, plus undo after deleting a note."
+        },
+        {
+          "title": "Take it with you",
+          "body": "Export and import ZIP or JSON backups through the system file picker."
+        },
+        {
+          "title": "No permissions",
+          "body": "No internet, storage, or notification access. Photos are copied into app storage only when you add them."
+        },
+        {
+          "title": "Fifteen languages",
+          "body": "Including Arabic (RTL), Hindi, Japanese, Korean, and both Simplified and Traditional Chinese. Native-speaker review is ongoing."
+        }
+      ],
+      "privacy": [
+        {
+          "label": "Permissions",
+          "value": "None"
+        },
+        {
+          "label": "Internet",
+          "value": "Not requested"
+        },
+        {
+          "label": "Ads",
+          "value": "None"
+        },
+        {
+          "label": "Analytics",
+          "value": "None"
+        },
+        {
+          "label": "Accounts",
+          "value": "None"
+        },
+        {
+          "label": "Backup",
+          "value": "Disabled"
+        },
+        {
+          "label": "Storage",
+          "value": "App-private"
+        }
+      ],
+      "install": [
+        {
+          "title": "Download the APK",
+          "body": "Get the latest signed release from GitHub."
+        },
+        {
+          "title": "Open it",
+          "body": "Android may ask you to allow installs from your browser. That's the system installer, not an app permission."
+        },
+        {
+          "title": "Keep your notes",
+          "body": "Later versions install over the old one. Notes and settings stay."
+        }
+      ],
+      "screenshots": [],
+      "pinnedRelease": {
+        "tag": "v0.1.61",
+        "publishedAt": "2026-12-07T10:07:21Z",
+        "assetName": "app-release.apk",
+        "size": 2430934,
+        "sha256": "9a9ad63f871f6b6430ba3f098db6d7dd055c099fdfffa2b71f9a13717b7966cd"
+      }
+    },
+    {
+      "slug": "reader",
+      "name": "Material Reader",
+      "status": "coming-soon",
+      "tagline": "A reading app built on the same rules.",
+      "line": "A reading app built on the same rules. It will appear here when there's something real to install."
+    }
+  ]
+}

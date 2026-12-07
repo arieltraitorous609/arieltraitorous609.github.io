@@ -1,0 +1,24 @@
+<p>Material Apps is an independent project, not a company. It builds small Android tools with Kotlin, Jetpack Compose, and Material 3 Expressive, and keeps them useful without accounts, analytics, ads, or a network connection.</p>
+<p>The apps follow a short list of rules. If a feature cannot fit them, it does not ship. Permissions are added only when a real feature needs them, and Material Notes needs none.</p>
+
+<h2>The rules</h2>
+<!-- PRINCIPLES -->
+
+<h2>Built in the open</h2>
+<p>Every app is GPL-3.0. Releases run in GitHub Actions with R8 full mode, and the APKs are signed. The source and the release pipeline are public.</p>
+
+<h2>How a release happens</h2>
+<ol class="release-steps">
+  <li>
+    <strong>Tag</strong>
+    <span>A version tag like v0.1.61 starts the pipeline.</span>
+  </li>
+  <li>
+    <strong>CI build</strong>
+    <span>GitHub Actions assembles the release with R8 full mode and signs it.</span>
+  </li>
+  <li>
+    <strong>Release</strong>
+    <span>The signed APK is published with a GitHub Release.</span>
+  </li>
+</ol>
