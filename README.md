@@ -1,7 +1,11 @@
 # material-apps.github.io
 
-Single-page site for the Material Apps organization, published at
+Static site for the Material Apps organization, published at
 <https://material-apps.github.io/>.
+
+The home page introduces the organization and teases Material Notes. `apps/`
+lists Material Notes and carries its release details. `404.html` is the only
+other page.
 
 `build.mjs` uses Node built-ins only: no framework, no package manager, no npm
 dependencies. The output has no executable JavaScript, no cookies, no analytics,
@@ -18,20 +22,22 @@ node scripts/check.mjs
 python3 -m http.server -d dist 8123
 ```
 
-Then open <http://localhost:8123/>. The build writes only `index.html`,
-`404.html`, `styles.css`, the copied assets, `sitemap.xml`, `robots.txt`, and
-`.nojekyll`. `scripts/check.mjs` verifies the two pages, internal links,
-metadata, the absence of executable scripts, the sitemap, and the output size.
+Then open <http://localhost:8123/>. The build writes `index.html`,
+`apps/index.html`, `404.html`, `styles.css`, the copied assets, `sitemap.xml`,
+`robots.txt`, and `.nojekyll`. `scripts/check.mjs` verifies the three pages,
+internal links, metadata, the apps page contents, the absence of executable
+scripts, the sitemap, and the output size.
 
 ## Data
 
 `content/site.json` holds `name`, `baseUrl`, `description`, and `orgUrl`.
 
-`content/apps.json` drives the two rows on the home page:
+`content/apps.json` holds one entry per released app. Material Notes uses
+`slug`, `name`, `status: "released"`, `repo`, `tagline`, `android`, `icon`,
+`sourceUrl`, `releasesUrl`, and `pinnedRelease`.
 
-- Released app: `slug`, `name`, `status: "released"`, `repo`, `tagline`,
-  `android`, `icon`, `sourceUrl`, `releasesUrl`, and `pinnedRelease`.
-- Upcoming app: `slug`, `name`, `status: "coming-soon"`, `tagline`, and `line`.
+The home teaser needs only `slug`, `name`, `tagline`, and `icon`. The apps page
+maps over released apps and adds release metadata when a download is available.
 
 `pinnedRelease` needs `tag`, `publishedAt`, `assetName`, `size`, and `sha256`.
 It is used when GitHub cannot be reached, or when the latest release has no APK
@@ -41,7 +47,7 @@ asset, and only if the pinned APK still exists.
 
 Every build asks GitHub for the latest release of each released app. It prefers
 a `-latest.apk` asset, then `app-release.apk`, then the first `.apk`. The APK is
-downloaded so its real byte length and SHA-256 are shown on the page.
+downloaded so its real byte length and SHA-256 are shown on the apps page.
 
 The download always points at the exact tagged asset:
 `https://github.com/<repo>/releases/download/<tag>/<asset>`. It never uses
@@ -49,10 +55,10 @@ The download always points at the exact tagged asset:
 
 If the API or download fails or times out, the build prints a warning and uses
 `pinnedRelease` when that exact APK is still downloadable. If neither the latest
-release nor the pinned asset is available, the page shows “No release available
-right now” with a link to the releases page, instead of a dead download button.
-Update the pin whenever a release should survive a GitHub outage with its
-current data.
+release nor the pinned asset is available, the apps page shows
+`Android 8.0+ · No release available right now.` with a link to the releases
+page, and omits the download button and SHA-256 details. Update the pin whenever
+a release should survive a GitHub outage with its current data.
 
 Set `GITHUB_TOKEN` to raise API rate limits. The deploy workflow passes it
 automatically.

@@ -17,13 +17,6 @@
         "size": 2448374,
         "sha256": "900fcdd8dccc0e345bc5d5c4382c1c349dd5fd3caac910feaecd55f792ce6321"
       }
-    },
-    {
-      "slug": "reader",
-      "name": "Material Reader",
-      "status": "coming-soon",
-      "tagline": "A reading app built on the same rules.",
-      "line": "In development"
     }
   ]
 }

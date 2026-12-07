@@ -75,6 +75,7 @@ const relativeFiles = new Set(
 
 const expected = [
   "index.html",
+  "apps/index.html",
   "404.html",
   "styles.css",
   "assets/fonts/OFL.txt",
@@ -106,10 +107,12 @@ const htmlRelative = htmlFiles
   .map((file) => path.relative(distDir, file).split(path.sep).join("/"))
   .sort();
 
-if (htmlRelative.join(",") !== "404.html,index.html") {
-  fail(`Expected only index.html and 404.html, found: ${htmlRelative.join(", ") || "none"}`);
+if (htmlRelative.join(",") !== "404.html,apps/index.html,index.html") {
+  fail(
+    `Expected only index.html, apps/index.html, and 404.html, found: ${htmlRelative.join(", ") || "none"}`
+  );
 } else {
-  pass("Exactly two HTML pages found");
+  pass("Exactly three HTML pages found");
 }
 
 const titles = new Map();
@@ -201,7 +204,7 @@ for (const file of htmlFiles) {
     if (/^(?:mailto:|tel:|data:)/i.test(value)) continue;
 
     const pathOnly = internalPath(value);
-    if (pathOnly && /^\/(?:apps|privacy|about|contact|support)(?:\/|$)/.test(pathOnly)) {
+    if (pathOnly && /^\/(?:privacy|about|contact|support)(?:\/|$)/.test(pathOnly)) {
       fail(`${relative} links to a removed page: ${value}`);
     }
 
@@ -278,13 +281,30 @@ for (const file of cssFiles) {
 }
 if (cssFiles.length > 0) pass("No external CSS resources");
 
+const appsPagePath = path.join(distDir, "apps", "index.html");
+try {
+  const appsHtml = await readFile(appsPagePath, "utf8");
+  if (!appsHtml.includes("Material Notes")) {
+    fail("apps/index.html does not contain Material Notes");
+  }
+  if (appsHtml.includes("Material Reader")) {
+    fail("apps/index.html must not contain Material Reader");
+  }
+  if (appsHtml.includes("Material Notes") && !appsHtml.includes("Material Reader")) {
+    pass("Apps page lists Material Notes and not Material Reader");
+  }
+} catch (error) {
+  fail(`apps/index.html is unreadable: ${error.message}`);
+}
+
 try {
   const sitemap = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  if (locs.length !== 1 || locs[0] !== `${baseUrl}/`) {
-    fail(`sitemap.xml must contain only ${baseUrl}/ (found: ${locs.join(", ") || "none"})`);
+  const expectedLocs = [`${baseUrl}/`, `${baseUrl}/apps/`];
+  if (locs.length !== expectedLocs.length || expectedLocs.some((loc, index) => locs[index] !== loc)) {
+    fail(`sitemap.xml must contain only ${expectedLocs.join(" and ")} (found: ${locs.join(", ") || "none"})`);
   } else {
-    pass("sitemap.xml contains only the home URL");
+    pass("sitemap.xml contains only the home and apps URLs");
   }
 } catch (error) {
   fail(`sitemap.xml is unreadable: ${error.message}`);

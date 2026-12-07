@@ -1,13 +1,17 @@
 import { esc } from "./components.mjs";
 
-function headerMarkup(site) {
+function headerMarkup(site, pagePath) {
+  const appsCurrent = pagePath === "/apps/" ? ' aria-current="page"' : "";
   return `<header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="/">
       <img src="/assets/icons/material-apps.svg" alt="" width="26" height="26">
       <span>${esc(site.name)}</span>
     </a>
-    <a class="header-link" href="${esc(site.orgUrl)}" rel="noopener">GitHub</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/apps/"${appsCurrent}>Apps</a>
+      <a href="${esc(site.orgUrl)}" rel="noopener">GitHub</a>
+    </nav>
   </div>
 </header>`;
 }
@@ -64,7 +68,7 @@ ${robots}  <meta name="theme-color" content="#fcfaff" media="(prefers-color-sche
 ${jsonLd}
 </head>
 <body>
-${headerMarkup(site)}
+${headerMarkup(site, page.path)}
 <main class="shell" id="main">
 ${page.body}
 </main>
